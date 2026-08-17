@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>fastrr × Brillare — Full Suite Proposal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,500;0,600;0,700;1,600&family=Space+Grotesk:ital,wght@0,700;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#182A3D;
+    --navy-2:#233B54;
+    --gold:#B8862E;
+    --gold-dark:#8E6720;
+    --gold-100:#F7EEDC;
+    --gold-150:#EFDFB9;
+    --ink:#181611;
+    --muted:#615A4D;
+    --muted-2:#948C79;
+    --line:#E9E1CE;
+    --paper:#FFFFFF;
+    --cream:#FBF7EE;
+    --radius:20px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;}
+  h1,h2,h3,h4{font-family:'Newsreader',serif;letter-spacing:-0.01em;margin:0;font-weight:600;}
+  p{margin:0;}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 32px;}
+  a{color:inherit;}
+  ::selection{background:var(--gold-150);color:var(--gold-dark);}
+
+  .fmark{display:inline-flex;align-items:center;gap:2px;flex-shrink:0;}
+  .fmark .bar{width:16px;height:5px;border-radius:3px;background:#6037D7;transform:rotate(-16deg);}
+  .fmark .bar:nth-child(1){margin-bottom:2px;}
+  .fmark-col{display:flex;flex-direction:column;gap:2px;}
+  .wordmark{font-family:'Space Grotesk',sans-serif;font-weight:700;font-style:italic;font-size:19px;color:var(--ink);letter-spacing:-0.01em;}
+
+  nav{position:sticky;top:0;z-index:50;background:rgba(251,247,238,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  .nav-inner{max-width:1160px;margin:0 auto;padding:16px 32px;display:flex;align-items:center;justify-content:space-between;}
+  .nav-brand{display:flex;align-items:center;gap:9px;}
+  .nav-links{display:flex;gap:18px;font-family:'Inter';font-size:12.5px;font-weight:500;color:var(--muted);}
+  .nav-links a{text-decoration:none;transition:color .15s;}
+  .nav-links a:hover{color:var(--gold-dark);}
+  .nav-tag{font-family:'Inter';font-size:12px;font-weight:600;color:var(--gold-dark);background:var(--gold-100);padding:7px 13px;border-radius:999px;}
+  @media (max-width:1080px){.nav-links{display:none;}}
+
+  .hero{padding:76px 0 60px;position:relative;overflow:hidden;border-bottom:1px solid var(--line);}
+  .hero::before{content:"";position:absolute;top:-150px;right:-170px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle, var(--gold-100) 0%, transparent 70%);pointer-events:none;}
+  .hero-inner{position:relative;z-index:2;}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:'Inter';font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-dark);background:var(--gold-100);padding:8px 14px;border-radius:999px;margin-bottom:26px;}
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--navy);}
+  .hero h1{font-size:clamp(28px,4vw,46px);font-weight:600;line-height:1.2;max-width:820px;margin-bottom:22px;color:var(--ink);}
+  .hero h1 em{font-style:italic;color:var(--gold-dark);}
+  .hero .sub{font-family:'Inter';font-size:16px;line-height:1.7;color:var(--muted);max-width:660px;margin-bottom:34px;}
+  .hero-meta{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:16px;overflow:hidden;max-width:800px;background:var(--paper);}
+  .hero-meta div{flex:1;min-width:190px;padding:16px 20px;border-right:1px solid var(--line);}
+  .hero-meta div:last-child{border-right:none;}
+  .hero-meta .k{font-family:'Inter';font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted-2);font-weight:600;margin-bottom:6px;}
+  .hero-meta .v{font-family:'Inter';font-size:13px;font-weight:600;color:var(--ink);}
+
+  section{padding:80px 0;}
+  .section-head{max-width:700px;margin-bottom:44px;}
+  .kicker{font-family:'Inter';font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-dark);display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+  .kicker::before{content:"";width:22px;height:2px;background:var(--navy);border-radius:2px;}
+  .section-head h2{font-size:clamp(23px,2.8vw,32px);font-weight:600;line-height:1.25;margin-bottom:14px;color:var(--ink);}
+  .section-head p{font-family:'Inter';font-size:15px;color:var(--muted);line-height:1.68;}
+  .alt-bg{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+
+  /* competitive comparison */
+  .gk-summary{background:var(--navy);color:#fff;border-radius:20px;padding:28px 30px;margin-bottom:28px;}
+  .gk-summary p{font-family:'Inter';font-size:15px;line-height:1.65;color:#E4DCC5;max-width:820px;margin:0;}
+  .gk-summary b{color:#fff;}
+  .compare-wrap{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--paper);}
+  table.compare{width:100%;border-collapse:collapse;font-family:'Inter';}
+  table.compare th{text-align:left;font-family:'Newsreader';font-size:14.5px;font-weight:700;padding:16px 20px;background:var(--navy);color:#fff;}
+  table.compare th.fcol{background:var(--gold);}
+  table.compare td{padding:16px 20px;font-size:12.8px;line-height:1.55;border-top:1px solid var(--line);vertical-align:top;}
+  table.compare td.feat{font-weight:700;color:var(--ink);width:18%;}
+  table.compare td.gk{color:var(--muted);width:39%;}
+  table.compare td.fr{color:var(--ink);background:var(--gold-100);font-weight:500;width:43%;}
+  table.compare tr:nth-child(odd) td.fr{background:#F2E7CE;}
+  @media (max-width:780px){
+    table.compare, table.compare thead, table.compare tbody, table.compare th, table.compare td, table.compare tr{display:block;}
+    table.compare thead{display:none;}
+    table.compare tr{border-top:1px solid var(--line);padding:16px 20px;}
+    table.compare td{border:none;padding:6px 0;width:auto!important;}
+    table.compare td.feat{font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--gold-dark);}
+    table.compare td.fr{padding:10px 12px;border-radius:10px;margin-top:4px;}
+  }
+
+  /* dosage-label motif */
+  .dose-quote{background:var(--navy);color:#fff;border-radius:20px;padding:32px 36px;margin:0 0 20px;}
+  .dose-quote p{font-family:'Newsreader';font-style:italic;font-size:19px;line-height:1.55;color:#EFE6D2;max-width:820px;margin:0;}
+  .dose-quote .attrib{font-family:'Inter';font-size:11.5px;color:#B8AA88;margin-top:14px;text-transform:uppercase;letter-spacing:.05em;}
+
+  .dose-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+  .dose-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 18px;text-align:center;}
+  .dose-card .pct{font-family:'Newsreader';font-size:30px;font-weight:700;color:var(--gold-dark);}
+  .dose-card .lbl{font-family:'Inter';font-size:11.5px;color:var(--ink);font-weight:700;margin-top:4px;}
+  .dose-card .sub{font-family:'Inter';font-size:11px;color:var(--muted-2);margin-top:6px;line-height:1.5;}
+  @media (max-width:900px){.dose-grid{grid-template-columns:1fr 1fr;}}
+  @media (max-width:560px){.dose-grid{grid-template-columns:1fr;}}
+
+  .ctx-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+  .ctx-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:24px 20px;}
+  .ctx-card .num{font-family:'Newsreader';font-size:13px;font-weight:700;color:var(--gold-dark);background:var(--gold-100);width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;}
+  .ctx-card h3{font-size:16px;font-weight:600;margin-bottom:8px;}
+  .ctx-card p{font-family:'Inter';font-size:12.8px;color:var(--muted);line-height:1.58;}
+  @media (max-width:960px){.ctx-grid{grid-template-columns:1fr 1fr;}}
+  @media (max-width:560px){.ctx-grid{grid-template-columns:1fr;}}
+
+  .pillar-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+  .pillar{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px;display:flex;flex-direction:column;gap:13px;transition:transform .2s, box-shadow .2s;}
+  .pillar:hover{transform:translateY(-4px);box-shadow:0 16px 34px -20px rgba(184,134,46,.28);}
+  .pillar .icon{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:var(--gold-100);}
+  .pillar .icon svg{width:19px;height:19px;stroke:var(--gold-dark);}
+  .pillar h4{font-size:16.5px;font-weight:600;}
+  .pillar p{font-family:'Inter';font-size:12.8px;color:var(--muted);line-height:1.6;}
+  .pillar .tagrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px;}
+  .pillar .tag{font-family:'Inter';font-size:10.5px;font-weight:600;color:var(--gold-dark);background:var(--gold-100);padding:4px 9px;border-radius:999px;}
+  @media (max-width:960px){.pillar-grid{grid-template-columns:1fr 1fr;}}
+  @media (max-width:560px){.pillar-grid{grid-template-columns:1fr;}}
+
+  .step-block{display:flex;gap:26px;align-items:flex-start;margin-bottom:20px;}
+  .step-block .snum{width:52px;height:52px;border-radius:14px;background:var(--navy);color:#fff;font-family:'Newsreader';font-weight:700;font-size:19px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 12px 22px -12px rgba(24,42,61,.5);}
+  .step-copy{flex:1;}
+  .step-copy .stag{font-family:'Inter';font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--gold-dark);margin-bottom:6px;}
+  .step-copy h3{font-size:21px;font-weight:600;margin-bottom:10px;}
+  .step-copy p{font-family:'Inter';font-size:14px;color:var(--muted);line-height:1.68;max-width:760px;}
+
+  .feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:22px;}
+  .feature{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;gap:14px;}
+  .feature .fnum{font-family:'Newsreader';font-weight:700;font-size:13px;color:var(--gold-dark);width:30px;height:30px;border-radius:8px;background:var(--gold-100);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .feature h4{font-size:14.5px;font-weight:600;margin-bottom:6px;font-family:'Inter';}
+  .feature p{font-family:'Inter';font-size:12.5px;color:var(--muted);line-height:1.58;}
+  .feature .fit{display:inline-block;margin-top:8px;font-family:'Inter';font-size:10.5px;font-weight:700;color:var(--gold-dark);text-transform:uppercase;letter-spacing:.03em;}
+  @media (max-width:860px){.feature-grid{grid-template-columns:1fr;}}
+
+  .widget-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px;}
+  .widget-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px 20px;}
+  .widget-card .wtag{font-family:'Inter';font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--gold-dark);background:var(--gold-100);padding:4px 10px;border-radius:999px;display:inline-block;margin-bottom:12px;}
+  .widget-card h4{font-size:16px;font-weight:600;margin-bottom:9px;}
+  .widget-card p{font-family:'Inter';font-size:12.6px;color:var(--muted);line-height:1.58;}
+  @media (max-width:900px){.widget-grid{grid-template-columns:1fr;}}
+
+  .also-row{border:1px dashed var(--line);border-radius:14px;padding:14px 18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;}
+  .also-row .lbl{font-family:'Inter';font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--gold-dark);margin-right:6px;}
+  .chip2{font-family:'Inter';font-size:11.5px;font-weight:600;background:var(--gold-100);color:var(--gold-dark);padding:5px 11px;border-radius:999px;}
+
+  /* AI showcase */
+  .ai-hero{background:linear-gradient(150deg, var(--navy) 0%, #0E1922 100%);border-radius:26px;padding:48px 42px;position:relative;overflow:hidden;color:#fff;}
+  .ai-hero::before{content:"";position:absolute;top:-100px;left:-100px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle, rgba(184,134,46,.28), transparent 70%);}
+  .ai-hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;position:relative;z-index:2;}
+  .ai-copy .ai-badge{display:inline-flex;align-items:center;gap:8px;font-family:'Inter';font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);background:rgba(184,134,46,.15);border:1px solid rgba(184,134,46,.35);padding:6px 13px;border-radius:999px;margin-bottom:18px;}
+  .ai-copy h2{font-size:clamp(21px,2.6vw,28px);font-weight:600;line-height:1.3;color:#fff;margin-bottom:14px;}
+  .ai-copy p{font-family:'Inter';font-size:13.6px;color:#C9C2B0;line-height:1.68;margin-bottom:20px;}
+  .ai-stat-row{display:flex;gap:20px;flex-wrap:wrap;}
+  .ai-stat{border-left:2px solid var(--gold);padding-left:11px;}
+  .ai-stat .n{font-family:'Newsreader';font-size:18px;font-weight:700;color:#fff;}
+  .ai-stat .l{font-family:'Inter';font-size:10.2px;color:#A79E89;margin-top:2px;line-height:1.4;max-width:130px;}
+
+  .chat-mock{background:#fff;border-radius:20px;padding:16px;box-shadow:0 30px 60px -20px rgba(0,0,0,.4);position:relative;z-index:2;}
+  .chat-head{display:flex;align-items:center;gap:10px;padding:5px 6px 12px;border-bottom:1px solid var(--line);margin-bottom:12px;}
+  .chat-avatar{width:32px;height:32px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Newsreader';font-weight:700;font-size:13px;}
+  .chat-head .cn{font-family:'Inter';font-size:13px;font-weight:700;color:var(--ink);}
+  .chat-head .cs{font-family:'Inter';font-size:10px;color:var(--gold-dark);display:flex;align-items:center;gap:5px;}
+  .chat-head .cs::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold-dark);}
+  .chat-body{display:flex;flex-direction:column;gap:9px;}
+  .bubble{max-width:84%;padding:9px 13px;border-radius:13px;font-family:'Inter';font-size:12.2px;line-height:1.48;}
+  .bubble.bot{background:var(--cream);color:var(--ink);border-bottom-left-radius:4px;align-self:flex-start;}
+  .bubble.user{background:var(--navy);color:#fff;border-bottom-right-radius:4px;align-self:flex-end;}
+  .bubble.product{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:9px;align-self:flex-start;max-width:84%;display:flex;gap:9px;align-items:center;}
+  .bubble.product .pthumb{width:34px;height:34px;border-radius:7px;background:var(--gold-100);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:14px;}
+  .bubble.product .pinfo .pn{font-family:'Inter';font-size:11.5px;font-weight:700;color:var(--ink);}
+  .bubble.product .pinfo .pd{font-family:'Inter';font-size:10px;color:var(--muted-2);margin-top:1px;}
+  .chat-quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px;}
+  .qchip{font-family:'Inter';font-size:10px;font-weight:600;color:var(--gold-dark);background:var(--gold-100);padding:5px 9px;border-radius:999px;}
+  @media (max-width:900px){.ai-hero-grid{grid-template-columns:1fr;}.ai-hero{padding:32px 24px;}}
+
+  .impact-band{background:var(--navy);color:#fff;border-radius:26px;padding:50px 44px;position:relative;overflow:hidden;}
+  .impact-band::after{content:"";position:absolute;right:-70px;bottom:-70px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle, rgba(184,134,46,.3), transparent 70%);}
+  .impact-head{margin-bottom:34px;position:relative;z-index:2;}
+  .impact-head h2{font-size:clamp(21px,2.6vw,28px);font-weight:600;max-width:560px;line-height:1.3;color:#fff;}
+  .impact-head p{font-family:'Inter';color:#B8AC90;font-size:13px;margin-top:10px;}
+  .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.1);border-radius:16px;overflow:hidden;position:relative;z-index:2;}
+  .stat{background:rgba(255,255,255,.03);padding:24px 20px;}
+  .stat .n{font-family:'Newsreader';font-size:26px;font-weight:700;color:var(--gold);line-height:1;margin-bottom:8px;}
+  .stat .l{font-family:'Inter';font-size:11.5px;color:#D2C8AE;line-height:1.5;font-weight:500;}
+  .impact-foot{font-family:'Inter';font-size:11px;color:#8B8064;margin-top:16px;position:relative;z-index:2;}
+  @media (max-width:900px){.stat-grid{grid-template-columns:1fr 1fr;}}
+  @media (max-width:560px){.stat-grid{grid-template-columns:1fr;} .impact-band{padding:32px 20px;}}
+
+  .case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .case-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px;}
+  .case-card .cat{font-family:'Inter';font-size:10.5px;font-weight:700;color:var(--gold-dark);text-transform:uppercase;letter-spacing:.05em;background:var(--gold-100);padding:5px 10px;border-radius:999px;align-self:flex-start;}
+  .case-card h4{font-size:15.5px;font-weight:600;}
+  .case-card .desc{font-family:'Inter';font-size:12.5px;color:var(--muted);line-height:1.58;}
+  .case-stats{display:flex;gap:10px;flex-wrap:wrap;padding-top:6px;border-top:1px solid var(--line);}
+  .case-stats div{flex:1;min-width:70px;}
+  .case-stats .n{font-family:'Newsreader';font-weight:700;color:var(--gold-dark);font-size:17px;}
+  .case-stats .l{font-family:'Inter';font-size:9.5px;color:var(--muted-2);font-weight:600;margin-top:2px;}
+  @media (max-width:960px){.case-grid{grid-template-columns:1fr 1fr;}}
+  @media (max-width:640px){.case-grid{grid-template-columns:1fr;}}
+
+  .step-list{display:flex;flex-direction:column;gap:14px;}
+  .ns-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:flex;gap:15px;align-items:flex-start;}
+  .ns-card .sn{font-family:'Newsreader';font-weight:700;color:var(--gold-dark);font-size:15px;flex-shrink:0;}
+  .ns-card h5{font-family:'Inter';font-size:13.5px;font-weight:700;margin-bottom:5px;}
+  .ns-card p{font-family:'Inter';font-size:12.3px;color:var(--muted);line-height:1.55;}
+
+  footer{background:var(--navy);color:#fff;padding:48px 0 32px;}
+  .footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;}
+  .footer-brand{display:flex;align-items:center;gap:9px;}
+  .footer-brand .wordmark{color:#fff;}
+  .footer-brand .bar{background:#B79CFF;}
+  footer p{font-family:'Inter';color:#A79E89;font-size:12px;line-height:1.6;}
+  .foot-line{border-top:1px solid rgba(255,255,255,.1);margin-top:30px;padding-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-family:'Inter';font-size:11px;color:#7A715A;}
+
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  @media (max-width:640px){section{padding:56px 0;}.wrap{padding:0 20px;}.step-block{flex-direction:column;gap:14px;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-brand">
+      <div class="fmark"><div class="fmark-col"><div class="bar"></div><div class="bar"></div></div></div>
+      <span class="wordmark">fastrr</span>
+    </div>
+    <div class="nav-links">
+      <a href="#gokwik">Vs. GoKwik</a>
+      <a href="#ecosystem">Ecosystem</a>
+      <a href="#ads">Ads</a>
+      <a href="#identify">Identify</a>
+      <a href="#pdp">PDP &amp; Widgets</a>
+      <a href="#cart">Cart</a>
+      <a href="#checkout">Checkout</a>
+      <a href="#engage">Engage</a>
+      <a href="#ai-assistant">AI Assistant</a>
+      <a href="#impact">Impact</a>
+    </div>
+    <div class="nav-tag">For Swapnil Shah, Brillare</div>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div class="eyebrow"><span class="dot"></span>Full Suite Proposal — fastrr for Brillare</div>
+    <h1>Most checkout stacks have the right features. Very few give you <em>enough of them</em>, precisely where they matter.</h1>
+    <p class="sub">That's the same principle Brillare built its name on — plant-based actives, dosed high enough to actually work, with the exact concentration disclosed on every pack. This proposal applies that same philosophy to the rest of the customer journey: not a scattering of checkout features for their own sake, but the full fastrr suite, dosed precisely where Brillare's customers need it.</p>
+    <div class="hero-meta">
+      <div><div class="k">Prepared For</div><div class="v">Swapnil Shah, D2C Head — Brillare</div></div>
+      <div><div class="k">Current Setup</div><div class="v">GoKwik — comparison inside</div></div>
+      <div><div class="k">Scope</div><div class="v">The complete fastrr suite</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTEXT ================= -->
+<section class="wrap reveal">
+  <div class="section-head">
+    <div class="kicker">The Same Values, Applied To The Cart</div>
+    <h2>Brillare's four values, in checkout terms</h2>
+    <p>Visible Results. Plant-Based Actives. Dosed To Deliver. Transparency. Every one of them has a direct equivalent in how a customer actually experiences checkout — most brands just never make the connection.</p>
+  </div>
+  <div class="ctx-grid">
+    <div class="ctx-card">
+      <div class="num">01</div>
+      <h3>Visible Results, On The Delivery Date Too</h3>
+      <p>A "visible dark spot reduction in 7 days" claim means nothing if the product arrives on day 6. Delivery-date accuracy is part of keeping that promise.</p>
+    </div>
+    <div class="ctx-card">
+      <div class="num">02</div>
+      <h3>Trust, Not Just Ingredients</h3>
+      <p>A first-time buyer trusting a new "natural" brand with their skin needs the same reassurance at checkout that Brillare gives on the ingredient label.</p>
+    </div>
+    <div class="ctx-card">
+      <div class="num">03</div>
+      <h3>Dosed To Deliver, Feature By Feature</h3>
+      <p>Not every checkout capability matters equally. This proposal doses each one to the specific moment it solves — nothing added just to fill space.</p>
+    </div>
+    <div class="ctx-card">
+      <div class="num">04</div>
+      <h3>Full Disclosure, In The Numbers</h3>
+      <p>Every stat in this proposal is shown plainly, the way Brillare shows "20% Rosemary, 3% Redensyl" — no vague claims, just what's actually in it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GOKWIK COMPARISON ================= -->
+<section id="gokwik" class="alt-bg reveal">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Since You're Running The Whole Suite On GoKwik</div>
+      <h2>Two suites, one real difference underneath</h2>
+      <p>GoKwik is a genuinely capable checkout and growth suite — this isn't a case against it working. It's about one structural gap: GoKwik optimises payments and on-site conversion. It has never delivered a single one of Brillare's parcels, which means it has no data on what happens after "order placed." fastrr sits on Shiprocket's own delivery network — the same one that would be shipping the order either way.</p>
+    </div>
+    <div class="gk-summary">
+      <p><b>The one-line version:</b> A suite built on payment and on-site data can tell you a transaction succeeded. Only a suite built on top of an actual delivery network can tell you — before the order ships — whether it's coming back, because that data comes from physically delivering 8L+ orders, every single day.</p>
+    </div>
+    <div class="compare-wrap">
+      <table class="compare">
+        <thead>
+          <tr><th>Capability</th><th>GoKwik (current suite)</th><th class="fcol">fastrr</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="feat">Core foundation</td>
+            <td class="gk">Payments and on-site conversion — the suite ends once checkout completes.</td>
+            <td class="fr">Checkout <i>and</i> logistics from one provider — the same partner that sees every order through to delivery.</td>
+          </tr>
+          <tr>
+            <td class="feat">Address data source</td>
+            <td class="gk">User-entered or session-matched at checkout — unverified until a courier attempts delivery.</td>
+            <td class="fr">Sourced from Shiprocket's own delivered-shipment history — pre-verified before the customer even types.</td>
+          </tr>
+          <tr>
+            <td class="feat">RTO / COD risk model</td>
+            <td class="gk">Built on payment and order data only — no visibility into what actually happens after dispatch.</td>
+            <td class="fr">Trained on 620M+ real transaction outcomes across 42 courier partners — knows which addresses and pincodes actually come back.</td>
+          </tr>
+          <tr>
+            <td class="feat">EDD accuracy</td>
+            <td class="gk">Typically a generic range, not tied to live courier performance.</td>
+            <td class="fr">96%+ prediction accuracy, from live data across 42 couriers — the same number protecting Brillare's own "results in 7 days" promise.</td>
+          </tr>
+          <tr>
+            <td class="feat">Post-order engagement</td>
+            <td class="gk">Retention tools, where present, work off on-site and purchase data alone.</td>
+            <td class="fr">Engage 360 triggers off real delivery events — timed to Brillare's actual 30-day supply cycle, not a generic calendar.</td>
+          </tr>
+          <tr>
+            <td class="feat">AI Assistant</td>
+            <td class="gk">Not typically connected to live shipment or delivery data.</td>
+            <td class="fr">Answers order-status questions from real Shiprocket delivery data, not a static tracking link.</td>
+          </tr>
+          <tr>
+            <td class="feat">Network scale</td>
+            <td class="gk">Scale varies by feature, and is largely payments and on-site behaviour.</td>
+            <td class="fr">1,45,000+ shipping merchants, 42M+ end-consumers — the same network powering every number in this proposal.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ECOSYSTEM ================= -->
+<section id="ecosystem" class="reveal">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">The Full Formulation</div>
+      <h2>Everything fastrr has to offer, in one connected system</h2>
+      <p>Four pillars, not four separate vendors — the same way a Brillare ritual is a system of products designed to work together, not single items bought in isolation.</p>
+    </div>
+    <div class="pillar-grid">
+      <div class="pillar">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 19l-7-7 7-7M4 12h16"/></svg></div>
+        <h4>fastrr Ads</h4>
+        <p>Performance marketing built on real commerce signals — who actually received and kept their order, not just who clicked.</p>
+        <div class="tagrow"><span class="tag">Meta / Google</span><span class="tag">Commerce Signals</span></div>
+      </div>
+      <div class="pillar">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
+        <h4>fastrr Identify</h4>
+        <p>Recognises anonymous visitors researching a concern — hair fall, pigmentation, acne — before they ever add to cart.</p>
+        <div class="tagrow"><span class="tag">Anonymous ID</span></div>
+      </div>
+      <div class="pillar">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg></div>
+        <h4>Checkout &amp; Cart</h4>
+        <p>Prefilled address, multi-PG routing, BNPL for full rituals, and Pay After Delivery for first-time trust.</p>
+        <div class="tagrow"><span class="tag">0% MDR</span><span class="tag">Snapmint</span></div>
+      </div>
+      <div class="pillar">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+        <h4>Engage 360 &amp; AI</h4>
+        <p>WhatsApp journeys timed to the 30-day supply cycle, plus an AI Assistant that knows the difference between 2% and 10% Vitamin C.</p>
+        <div class="tagrow"><span class="tag">WhatsApp CRM</span><span class="tag">AI Assistant</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ADS ================= -->
+<section id="ads" class="wrap reveal">
+  <div class="step-block">
+    <div class="snum">01</div>
+    <div class="step-copy">
+      <div class="stag">Pillar One — Acquisition</div>
+      <h3>fastrr Ads — spend that knows the difference between a sale and a kept customer</h3>
+      <p>With haircare, skincare, and bodycare each pulling a different buyer, acquisition spend needs to work harder than "who clicked." fastrr Ads targets on commerce signals — who actually received their order, who came back for the next 30-day supply — so budget goes toward the customers most likely to complete a full ritual, not just a first purchase.</p>
+    </div>
+  </div>
+  <div class="widget-grid">
+    <div class="widget-card">
+      <span class="wtag">Commerce-First Targeting</span>
+      <h4>Built on delivered orders, not clicks</h4>
+      <p>Repeat-buyer lookalikes seeded from customers who actually completed a full ritual — not just a single bottle.</p>
+    </div>
+    <div class="widget-card">
+      <span class="wtag">RTO-Risk Exclusion</span>
+      <h4>Cleaner acquisition audiences</h4>
+      <p>Buyers likely to return an order are excluded from lookalike seeding, protecting both spend efficiency and net ROAS.</p>
+    </div>
+    <div class="widget-card">
+      <span class="wtag">AI Creative Studio</span>
+      <h4>Refreshed before fatigue sets in</h4>
+      <p>New ad variants generated and tested continuously — useful across a catalogue as visually rich as Brillare's.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= IDENTIFY ================= -->
+<section id="identify" class="alt-bg reveal">
+  <div class="wrap">
+    <div class="step-block">
+      <div class="snum">02</div>
+      <div class="step-copy">
+        <div class="stag">Pillar Two — Recognition</div>
+        <h3>fastrr Identify — recognised while they're still comparing concentrations</h3>
+        <p>A visitor comparing the 2% Salicylic Acid serum against the 10% Vitamin C one, or reading the ingredient breakdown on a Rosemary Oil Shot, is doing real research before they buy. fastrr Identify recognises these visitors — even before they log in or add to cart — using Shiprocket's own consumer network, so a considered visit doesn't just end in a closed tab.</p>
+      </div>
+    </div>
+    <div class="widget-grid">
+      <div class="widget-card">
+        <span class="wtag">Anonymous ID</span>
+        <h4>No login required</h4>
+        <p>Matches visitors via Shiprocket's 42M+ consumer network — useful for a customer still deciding between concerns and concentrations.</p>
+      </div>
+      <div class="widget-card">
+        <span class="wtag">1.5x Higher Rate</span>
+        <h4>Better than a standard setup</h4>
+        <p>Identifies a meaningfully higher share of anonymous traffic than typical checkout-only identification tools.</p>
+      </div>
+      <div class="widget-card">
+        <span class="wtag">WhatsApp-Ready</span>
+        <h4>Reachable, not just tracked</h4>
+        <p>Identification feeds straight into WhatsApp re-engagement — a follow-up on the exact serum they were comparing, not a generic discount blast.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PDP + WIDGETS ================= -->
+<section id="pdp" class="wrap reveal">
+  <div class="step-block">
+    <div class="snum">03</div>
+    <div class="step-copy">
+      <div class="stag">Pillar Three — The Product Page</div>
+      <h3>If results are visible in 7 days, delivery can't take longer than that</h3>
+      <p>Brillare's own product pages promise specific, timed outcomes — "visible dark spot reduction in 7 days," "hairfall reduction in 15 days." Every day the order takes to arrive eats into that promise before the customer has even opened the bottle.</p>
+    </div>
+  </div>
+  <div class="widget-grid">
+    <div class="widget-card">
+      <span class="wtag">EDD On The PDP</span>
+      <h4>Protects the results timeline</h4>
+      <p>A pincode-accurate delivery date shown before add-to-cart, built from live courier data — so the "7 days" or "15 days" promise on the product page starts counting from a date the customer can actually trust.</p>
+    </div>
+    <div class="widget-card">
+      <span class="wtag">Snapmint Widget</span>
+      <h4>Makes the full ritual affordable</h4>
+      <p>Complete kits like the Ultimate Rosemary Hair Growth Kit are a bigger commitment than a single serum. A "pay in installments via Snapmint" widget on the PDP makes the full 30-day ritual accessible upfront, without discounting it.</p>
+    </div>
+    <div class="widget-card">
+      <span class="wtag">Pay After Delivery</span>
+      <h4>Removes the first-time trust barrier</h4>
+      <p>A UPI mandate that only auto-debits once delivery is confirmed — exactly the reassurance a first-time buyer needs before trusting a new "natural" brand with their skin.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CART ================= -->
+<section id="cart" class="alt-bg reveal">
+  <div class="wrap">
+    <div class="step-block">
+      <div class="snum">04</div>
+      <div class="step-copy">
+        <div class="stag">Pillar Four — The Cart</div>
+        <h3>A cart that already thinks in rituals, not single bottles</h3>
+        <p>Brillare already sells "Complete Rituals" — Oil Shots, Serum, and Shampoo bundled as a system. The cart should recognise that logic automatically: a customer adding the Rosemary Oil Shots is a near-certain match for the Rosemary Shampoo and Scalp Serum that complete the same ritual.</p>
+      </div>
+    </div>
+    <div class="feature-grid">
+      <div class="feature">
+        <div class="fnum">01</div>
+        <div><h4>Ritual-Based AI Upsell</h4><p>Recommends the remaining pieces of a ritual based on what's already in cart — Oil Shots to Shampoo to Serum, not a generic "customers also bought."</p></div>
+      </div>
+      <div class="feature">
+        <div class="fnum">02</div>
+        <div><h4>Customisable Banners</h4><p>Reinforce the "Dosed To Deliver" promise or a specific clinical result directly inside the cart drawer.</p></div>
+      </div>
+      <div class="feature">
+        <div class="fnum">03</div>
+        <div><h4>Milestone &amp; Progress Bars</h4><p>"Add ₹X more to complete your ritual and get free shipping" — a natural fit for how Brillare already bundles.</p></div>
+      </div>
+      <div class="feature">
+        <div class="fnum">04</div>
+        <div><h4>Freebie Selector</h4><p>Past a spend threshold, let customers pick a free travel-size add-on from the range.</p></div>
+      </div>
+      <div class="feature">
+        <div class="fnum">05</div>
+        <div><h4>Auto-Applied Best Discount</h4><p>The single best available offer applies automatically — no stacking confusion on top of existing bundle pricing.</p></div>
+      </div>
+      <div class="feature">
+        <div class="fnum">06</div>
+        <div><h4>Bank Offers, Separate From Brand Offers</h4><p>Card and UPI bank discounts shown as their own block — distinct from Brillare's own bundle pricing and loyalty rewards.</p></div>
+      </div>
+      <div class="feature">
+        <div class="fnum">07</div>
+        <div><h4>One-Click Add, No Reload</h4><p>Completing a ritual adds instantly in the same drawer — no lost momentum mid-purchase.</p></div>
+      </div>
+      <div class="feature">
+        <div class="fnum">08</div>
+        <div><h4>COD-to-Prepaid Nudge</h4><p>A gentle in-cart prompt shifts eligible COD carts toward prepaid before checkout.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CHECKOUT ================= -->
+<section id="checkout" class="wrap reveal">
+  <div class="step-block">
+    <div class="snum">05</div>
+    <div class="step-copy">
+      <div class="stag">Pillar Five — Checkout</div>
+      <h3>The last screen, held to the same standard as the front of pack</h3>
+      <p>Brillare earns trust by disclosing exactly what's in every bottle. Checkout should hold itself to the same standard — nothing hidden, nothing added just to look complete.</p>
+    </div>
+  </div>
+  <div class="feature-grid">
+    <div class="feature">
+      <div class="fnum">01</div>
+      <div><h4>Highest Address Match Probability</h4><p>Powered by Shiprocket's 42M+ consumer network — a returning customer's verified address is recognised and pre-filled instantly.</p><span class="fit">95%+ prefill, up to 99% Tier 1</span></div>
+    </div>
+    <div class="feature">
+      <div class="fnum">02</div>
+      <div><h4>Integrated Payment Gateway</h4><p>Native PG built directly into checkout — no redirect, no extra load time between "Pay Now" and confirmation.</p></div>
+    </div>
+    <div class="feature">
+      <div class="fnum">03</div>
+      <div><h4>Multiple PG — Smart Routing</h4><p>Every transaction routes to whichever gateway is most likely to succeed at that moment, rerouting automatically on failure.</p></div>
+    </div>
+    <div class="feature">
+      <div class="fnum">04</div>
+      <div><h4>0% MDR</h4><p>Zero merchant discount rate on eligible UPI transactions — gateway charges never touch Brillare's own settlement.</p></div>
+    </div>
+    <div class="feature">
+      <div class="fnum">05</div>
+      <div><h4>Instant Quick Pay</h4><p>AI auto-detects and pins the customer's preferred UPI app as a sticky, one-tap button — built on muscle memory.</p></div>
+    </div>
+    <div class="feature">
+      <div class="fnum">06</div>
+      <div><h4>EDD Shown Again At Checkout</h4><p>The same delivery-date promise from the PDP repeats at the final step — no surprises before payment.</p></div>
+    </div>
+    <div class="feature">
+      <div class="fnum">07</div>
+      <div><h4>EDD — Multi-Warehouse Aware</h4><p>Delivery date accounts for which warehouse the order actually ships from — pincode-accurate, not one generic estimate.</p></div>
+    </div>
+    <div class="feature">
+      <div class="fnum">08</div>
+      <div><h4>Pay After Delivery, Confirmed At Checkout</h4><p>The same UPI-mandate option from the PDP carries through to the final step.</p></div>
+    </div>
+    <div class="feature">
+      <div class="fnum">09</div>
+      <div><h4>NDR &amp; COD Risk Tagging</h4><p>Every COD order is tagged for risk — high refusal rate, high-RTO pincodes, first-time buyer flags — before it ships.</p></div>
+    </div>
+    <div class="feature">
+      <div class="fnum">10</div>
+      <div><h4>AI Shopping Assistant</h4><p>Instant answers on ingredient, concentration, and order questions, right inside checkout — covered in full below.</p></div>
+    </div>
+  </div>
+  <div class="also-row">
+    <span class="lbl">Also included</span>
+    <span class="chip2">One-Click Checkout for returning customers</span>
+    <span class="chip2">Rule-based Discount Engine</span>
+    <span class="chip2">Built-in A/B Testing on checkout rules</span>
+    <span class="chip2">Smart COD verification, pincode-level blocking</span>
+  </div>
+</section>
+
+<!-- ================= ENGAGE ================= -->
+<section id="engage" class="alt-bg reveal">
+  <div class="wrap">
+    <div class="step-block">
+      <div class="snum">06</div>
+      <div class="step-copy">
+        <div class="stag">Pillar Six — After The Order</div>
+        <h3>Engage 360 — timed to the 30-day supply, not a generic calendar</h3>
+        <p>Brillare's own Oil Shots kits are sold as a "30 Day Supply." That's not a detail — it's a built-in reminder cycle most brands would have to construct from scratch. Engage 360 automates WhatsApp around exactly that cycle, alongside the loyalty programme Brillare already runs.</p>
+      </div>
+    </div>
+    <div class="feature-grid">
+      <div class="feature">
+        <div class="fnum">01</div>
+        <div><h4>30-Day Supply Reminders</h4><p>A WhatsApp nudge timed to when a kit is expected to run out — not a generic 30-day blast, but matched to the actual product's stated supply window.</p></div>
+      </div>
+      <div class="feature">
+        <div class="fnum">02</div>
+        <div><h4>Pre-Shipment Confirmations</h4><p>An automated WhatsApp check before an order ships, verifying address and details before dispatch.</p></div>
+      </div>
+      <div class="feature">
+        <div class="fnum">03</div>
+        <div><h4>RTO &amp; NDR Recovery</h4><p>When a delivery attempt fails, an automated flow re-confirms the address and re-attempts before the order becomes a return.</p></div>
+      </div>
+      <div class="feature">
+        <div class="fnum">04</div>
+        <div><h4>Loyalty-Aware Journeys</h4><p>WhatsApp campaigns that recognise where a customer sits in Brillare's existing rewards programme, not a one-size message to everyone.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AI SHOPPING ASSISTANT ================= -->
+<section id="ai-assistant" class="wrap reveal">
+  <div class="section-head">
+    <div class="kicker">A Page Of Its Own</div>
+    <h2>The AI Shopping Assistant — fluent in concentrations, not just categories</h2>
+    <p>Brillare's customers ask specific questions — 2% or 10% Vitamin C, which oil shot for which concern. A generic chatbot that only knows product names isn't built for that. This one is.</p>
+  </div>
+  <div class="ai-hero">
+    <div class="ai-hero-grid">
+      <div class="ai-copy">
+        <div class="ai-badge">● Live, In Checkout &amp; On-Site</div>
+        <h2>"Which strength is right for sensitive skin?" — answered instantly</h2>
+        <p>Order status, ingredient guidance, and quick concentration questions — answered the moment they're asked, connected to live Shiprocket order and delivery data, not a static FAQ page.</p>
+        <div class="ai-stat-row">
+          <div class="ai-stat"><div class="n">60–70%</div><div class="l">Of support tickets deflected by AI</div></div>
+          <div class="ai-stat"><div class="n">80%</div><div class="l">Faster first response time</div></div>
+          <div class="ai-stat"><div class="n">50–60%</div><div class="l">Lower support cost per order</div></div>
+        </div>
+      </div>
+      <div class="chat-mock">
+        <div class="chat-head">
+          <div class="chat-avatar">B</div>
+          <div><div class="cn">Brillare AI Assistant</div><div class="cs">Online now</div></div>
+        </div>
+        <div class="chat-body">
+          <div class="bubble bot">Hi 👋 Ask me about ingredients, your order, or which product fits your concern.</div>
+          <div class="bubble user">Is 10% Vitamin C too strong for sensitive skin?</div>
+          <div class="bubble bot">For sensitive skin, we'd suggest starting with a lower-strength option first:</div>
+          <div class="bubble product">
+            <div class="pthumb">🌿</div>
+            <div class="pinfo"><div class="pn">2% Hyaluronic Acid Face Serum</div><div class="pd">Gentler hydration, ideal to start · ₹795</div></div>
+          </div>
+          <div class="bubble user">Great, and when will it arrive?</div>
+          <div class="bubble bot">Estimated delivery to your pincode is in 2 days — well within your usual window 📦</div>
+        </div>
+        <div class="chat-quick">
+          <span class="qchip">Track my order</span>
+          <span class="qchip">Find my ritual</span>
+          <span class="qchip">Talk to an expert</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= IMPACT ================= -->
+<section id="impact" class="alt-bg reveal">
+  <div class="wrap">
+    <div class="dose-quote">
+      <p>"You shouldn't have to wonder whether it's working. You'll see the difference." — the same standard, applied to these numbers.</p>
+      <div class="attrib">Brillare's own words, on the front of every pack</div>
+    </div>
+    <div class="impact-band">
+      <div class="impact-head">
+        <h2>The impact, dosed and disclosed — separate from the features</h2>
+        <p>Shiprocket-network benchmarks, shown plainly — to be validated against Brillare's own traffic and order data in a pilot.</p>
+      </div>
+      <div class="stat-grid">
+        <div class="stat"><div class="n">95%+</div><div class="l">Average address pre-fill at checkout — up to 99% for Tier 1 brands</div></div>
+        <div class="stat"><div class="n">1.5x</div><div class="l">Higher anonymous identification vs. a standard checkout setup</div></div>
+        <div class="stat"><div class="n">96%+</div><div class="l">EDD prediction accuracy, from live courier data</div></div>
+        <div class="stat"><div class="n">12–22%</div><div class="l">Product-page-to-cart lift from showing EDD on the PDP</div></div>
+        <div class="stat"><div class="n">Up to 45%</div><div class="l">RTO reduction with the full pre-shipment verification stack</div></div>
+        <div class="stat"><div class="n">8L+</div><div class="l">Orders delivered via Shiprocket, every single day</div></div>
+      </div>
+      <div class="impact-foot">Sourced from Shiprocket Martech product benchmarks and brand case studies — not projections specific to Brillare.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROOF ================= -->
+<section class="wrap reveal">
+  <div class="section-head">
+    <div class="kicker">Proof, From Brands Like Brillare</div>
+    <h2>The mechanics in this proposal, already working in beauty &amp; personal care</h2>
+    <p>These results are from the exact categories and mechanics most relevant to Brillare — prepaid conversion, anonymous identification, and AI-driven engagement.</p>
+  </div>
+  <div class="case-grid">
+    <div class="case-card">
+      <span class="cat">Dermatology / Skincare</span>
+      <h4>Fixderma</h4>
+      <p class="desc">Instant Quick Pay with auto-applied loyalty points shifted the brand's payment mix decisively toward prepaid.</p>
+      <div class="case-stats"><div><div class="n">80→92%</div><div class="l">PREPAID SHARE</div></div></div>
+    </div>
+    <div class="case-card">
+      <span class="cat">Beauty &amp; Personal Care</span>
+      <h4>Suroskie</h4>
+      <p class="desc">Cart recovery and AI-led re-engagement drove festive-season growth across the full funnel.</p>
+      <div class="case-stats"><div><div class="n">8.5x</div><div class="l">DIRECT ROAS</div></div><div><div class="n">21.9%</div><div class="l">CONV. RATE</div></div></div>
+    </div>
+    <div class="case-card">
+      <span class="cat">Personal Care</span>
+      <h4>Ghar Soaps</h4>
+      <p class="desc">Anonymous visitors were identified and activated purely through WhatsApp — with zero paid acquisition.</p>
+      <div class="case-stats"><div><div class="n">27%</div><div class="l">ANON. ID'D</div></div><div><div class="n">6x</div><div class="l">CAMPAIGN ROAS</div></div></div>
+    </div>
+    <div class="case-card">
+      <span class="cat">Health Supplements</span>
+      <h4>Chicnutrix</h4>
+      <p class="desc">An AI Assistant handled high-volume product and order queries directly, converting conversations into orders.</p>
+      <div class="case-stats"><div><div class="n">6x</div><div class="l">DIRECT ROAS</div></div><div><div class="n">3K+</div><div class="l">QUERIES RESOLVED</div></div></div>
+    </div>
+    <div class="case-card">
+      <span class="cat">Ayurveda / Wellness</span>
+      <h4>Shesha Ayurveda</h4>
+      <p class="desc">Geo-targeted campaigns plus checkout optimisation converted post-Shark Tank visibility into sustained growth.</p>
+      <div class="case-stats"><div><div class="n">22%</div><div class="l">REVENUE GROWTH</div></div><div><div class="n">32%</div><div class="l">ANON. ID'D</div></div></div>
+    </div>
+    <div class="case-card">
+      <span class="cat">Checkout Network</span>
+      <h4>S2S Login Network</h4>
+      <p class="desc">Address pre-fill and one-click login benchmarks across brands on the Shiprocket S2S network.</p>
+      <div class="case-stats"><div><div class="n">95%+</div><div class="l">AVG. PREFILL</div></div><div><div class="n">21M+</div><div class="l">OTP VERIFICATIONS</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NEXT STEPS ================= -->
+<section class="alt-bg reveal">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Where We'd Suggest Starting</div>
+      <h2>A phased dose, not the full stack on day one</h2>
+    </div>
+    <div class="step-list">
+      <div class="ns-card"><div class="sn">01</div><div><h5>Pilot fastrr Checkout alongside GoKwik</h5><p>A side-by-side test on a slice of traffic — address pre-fill and delivery-date accuracy validated on Brillare's own numbers, no full cutover required.</p></div></div>
+      <div class="ns-card"><div class="sn">02</div><div><h5>Layer in Snapmint for Complete Rituals</h5><p>Focused on the bundled kits first, where basket size is highest and installment pricing helps most.</p></div></div>
+      <div class="ns-card"><div class="sn">03</div><div><h5>Pilot Engage 360 on the 30-day cycle</h5><p>Validate replenishment WhatsApp journeys against Brillare's own repeat-purchase data before wider rollout.</p></div></div>
+      <div class="ns-card"><div class="sn">04</div><div><h5>Bring in Ads and the AI Assistant once the base is proven</h5><p>By this stage, everything is validated on Brillare's own numbers — not benchmarks borrowed from other categories.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="fmark"><div class="fmark-col"><div class="bar"></div><div class="bar"></div></div></div>
+        <span class="wordmark">fastrr</span>
+      </div>
+      <p style="max-width:440px;">Prepared for Swapnil Shah, D2C Head at Brillare — the complete fastrr suite measured against GoKwik, plus Ads, Identify, Product Page, Cart, Checkout, Engage 360, and the AI Assistant. No commercial terms included.</p>
+    </div>
+    <div class="foot-line">
+      <span>Confidential — prepared for internal review at Brillare</span>
+      <span>fastrr by Shiprocket · Checkout · Engage · Ads</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.12});
+  els.forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
